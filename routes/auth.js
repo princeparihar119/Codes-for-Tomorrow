@@ -53,7 +53,7 @@ router.post("/login", async(req, res) => {
    if(!isMatch) return res.status(401).json({message:"Invalid token"});
 
    const accessToken = generateAccessToken(user);
-   const refreshToken = generateAccessToken(user);
+   const refreshToken = generateRefreshToken(user);
 
    user.refreshToken = refreshToken;
    await user.save();
